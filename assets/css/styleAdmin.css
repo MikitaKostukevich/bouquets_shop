@@ -1,0 +1,256 @@
+form#addForm {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 15px;
+  background-color: #f8e4f2;
+  border: 1px solid #d09fc0;
+  border-radius: 10px;
+  margin-bottom: 30px;
+}
+
+form#addForm input[type="text"],
+.card input[type="text"] {
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  flex: 1 1 200px;
+}
+form#addForm textarea[name="description"] {
+  flex: 1 1 100%;
+  min-height: 100px;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  resize: vertical;
+}
+
+form#addForm input[name="price"] {
+  flex: 0 0 120px;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid #d0bfd9;
+  border-radius: 8px;
+  padding: 10px;
+  margin-bottom: 15px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.card input {
+  padding: 6px;
+  border-radius: 5px;
+}
+
+.card button {
+  padding: 6px 12px;
+  border: none;
+  background: #ad69a0;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.card button:hover {
+  background: #8c3d82;
+}
+.drop-zone {
+  flex: 1 1 100%;
+  padding: 20px;
+  background: #f0dcec;
+  border: 2px dashed #ad69a0;
+  text-align: center;
+  border-radius: 8px;
+  cursor: pointer;
+  color: #703766;
+}
+
+.drop-zone.dragover {
+  background-color: #e5c4dc;
+}
+.image-block {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.image-block .thumb {
+  height: 60px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.image-block .thumb:hover {
+  transform: scale(1.05);
+}
+
+.image-block .image-name {
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  padding: 5px;
+  width: 180px;
+}
+.orders-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 30px;
+}
+
+.orders-table th,
+.orders-table td {
+  border: 1px solid #e3cbe0;
+  padding: 8px 12px;
+  text-align: left;
+}
+
+.orders-table th {
+  background-color: #f5e4f0;
+  color: #5a2a58;
+}
+
+.orders-table tr:hover {
+  background-color: #fdf5f9;
+}
+.admin-nav ul {
+  display: flex;
+  gap: 20px;
+  list-style: none;
+  padding: 10px 20px;
+  margin: 0;
+  background-color: #f5e4f0;
+  border-bottom: 1px solid #e3cbe0;
+}
+
+.admin-nav a {
+  text-decoration: none;
+  font-weight: bold;
+  color: #5a2a58;
+  padding: 8px 12px;
+  border-radius: 5px;
+  transition: background 0.3s ease;
+}
+
+.admin-nav a:hover {
+  background-color: #e5c4dc;
+}
+.orders-table tr {
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.orders-table tr[style*="display: none"] {
+  opacity: 0;
+  transform: scale(0.97);
+}
+.orders-table tr.done {
+  background-color: #e1f6e4;
+  transition: background 0.3s ease;
+}
+@media screen and (max-width: 768px) {
+  form#addForm {
+    flex-direction: column;
+  }
+
+  form#addForm input[type="text"],
+  form#addForm input[name="price"],
+  .card input[type="text"],
+  form#addForm textarea[name="description"] {
+    width: 100%;
+    flex: unset;
+  }
+
+  .card {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .card input {
+    width: 100%;
+  }
+
+  .card button {
+    width: 100%;
+  }
+
+  .drop-zone {
+    width: 100%;
+    padding: 15px;
+    font-size: 14px;
+  }
+
+  .image-block {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .image-block .thumb {
+    height: auto;
+    width: 100%;
+    max-width: 220px;
+  }
+
+  .image-block .image-name {
+    width: 100%;
+    max-width: 280px;
+  }
+
+  .orders-table {
+    display: block;
+    overflow-x: auto;
+    width: 100%;
+  }
+
+  .orders-table th,
+  .orders-table td {
+    white-space: nowrap;
+  }
+
+  .admin-nav ul {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .admin-nav a {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .card {
+    padding: 15px;
+  }
+
+  .card h3 {
+    font-size: 16px;
+  }
+
+  .card button {
+    font-size: 14px;
+    padding: 8px 14px;
+  }
+
+  form#addForm,
+  .drop-zone {
+    padding: 10px;
+  }
+
+  .orders-table th,
+  .orders-table td {
+    font-size: 13px;
+    padding: 6px 8px;
+  }
+
+  .admin-nav a {
+    font-size: 14px;
+    padding: 6px 10px;
+  }
+}
